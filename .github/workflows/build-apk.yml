@@ -14,14 +14,19 @@ jobs:
       - name: Checkout Project
         uses: actions/checkout@v4
 
-      - name: Fix Android Folder Structure
+      - name: Fix Android Folder Structure & Set Icon
         run: |
           mkdir -p app/src/main/java/com/rentonfriend/app
           mkdir -p app/src/main/res/values
+          mkdir -p app/src/main/res/mipmap-xxxhdpi
           mv AndroidManifest.xml app/src/main/
           mv MainActivity.java app/src/main/java/com/rentonfriend/app/
           mv styles.xml app/src/main/res/values/
           mv "build (1).gradle" app/build.gradle
+          if [ -f ic_launcher.png ]; then
+            mv ic_launcher.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            sed -i 's/<application/<application android:icon="@mipmap\/ic_launcher"/' app/src/main/AndroidManifest.xml
+          fi
 
       - name: Setup Java
         uses: actions/setup-java@v4
